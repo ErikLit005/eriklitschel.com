@@ -1,0 +1,24 @@
+@font-face { font-family: Geist; src: url(fonts/Geist-Variable.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root { color-scheme: light; --paper: #f5f4f0; --ink: #171716; --soft: #66655f; --line: #bdbbb2; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.6 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 608px; margin: 0 auto; padding: clamp(56px, 14vh, 136px) 24px clamp(56px, 12vh, 120px); }
+
+h1, h2, h3 { font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: -.005em; }
+.soft, article p { color: var(--soft); }
+section { margin-top: 56px; }
+section > p + p { margin-top: 16px; }
+p { text-wrap: pretty; }
+h2 { margin-bottom: 20px; }
+section > h2 { color: var(--soft); font-weight: 400; }
+
+article { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
+article + article { margin-top: 24px; }
+article p { grid-column: 1 / -1; margin-top: 2px; }
+
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .2s; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 2px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+@media (max-width: 480px) { .links { column-gap: 16px; } }
